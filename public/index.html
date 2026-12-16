@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заметки с тегами</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="shell">
+  <nav aria-label="Навигация">
+    <a href="/" aria-current="page">Заметки с тегами</a>
+    <a href="/about.html">Об авторе</a>
+  </nav>
+</header>
+<main class="shell">
+  <div class="row heading">
+    <h1>Заметки с тегами</h1>
+    <button id="add">＋ Новая заметка</button>
+  </div>
+  <p id="error" role="alert"></p>
+  <form class="row panel" id="filter">
+    <label>Поиск по тегу<input id="tag" placeholder="Например, js"></label>
+    <button>Найти</button>
+    <button type="button" class="secondary" id="clear">Все заметки</button>
+  </form>
+  <h2 id="count" aria-live="polite">Заметки</h2>
+  <div id="list"></div>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <form id="editor">
+    <h2 id="heading">Новая заметка</h2>
+    <label>Заголовок<input name="title" required autofocus></label>
+    <label>Текст<textarea name="body" rows="5"></textarea></label>
+    <label>Теги через запятую<input name="tags" placeholder="js, веб, учёба"></label>
+    <p id="warning" role="alert"></p>
+    <div class="row"><button>Сохранить</button><button type="button" class="secondary" id="cancel">Отмена</button></div>
+  </form>
+</dialog>
+</body>
+</html>
