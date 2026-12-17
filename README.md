@@ -66,24 +66,6 @@ ORDER BY id DESC;
 
 Если при создании или замене заметки пропустить поля ody и 	ags, сервер использует пустую строку и пустой массив соответственно.
 
-### Пример запросов в PowerShell
-
-Оставьте сервер работающим и выполняйте команды по порядку во втором окне. Переменная `$item.id` содержит номер созданной записи. Последняя команда удаляет только эту запись.
-
-```powershell
-$url = 'http://127.0.0.1:3017/api/notes'
-$json = 'application/json'
-$body = '{"title":"Express","body":"Study API","tags":["js","web"]}'
-$item = Invoke-RestMethod -Method Post -Uri $url -ContentType $json -Body $body
-$item
-Invoke-RestMethod -Method Get -Uri "$($url)?tag=js"
-$changed = '{"title":"SQLite","body":"Study SQL","tags":["sql","db"]}'
-Invoke-RestMethod -Method Put -Uri "$url/$($item.id)" -ContentType $json -Body $changed
-Invoke-RestMethod -Method Get -Uri "$($url)?tag=sql"
-Invoke-RestMethod -Method Delete -Uri "$url/$($item.id)"
-```
-
-При первом поиске созданная заметка находится по тегу js, после изменения — по тегу sql.
 
 ## 3. Чем реализовано
 
